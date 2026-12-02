@@ -29,12 +29,12 @@ NAV = [("Work", "work.html"), ("Sports", "sports.html"), ("Services", "services.
        ("About", "about.html"), ("Contact", "contact.html")]
 
 SPORTS = [
-    ("table-tennis", "Table tennis", "Equipment stores, club and coaching sites"),
-    ("football",     "Football",     "Club and academy sites, retail stores"),
-    ("cricket",      "Cricket",      "Club and league sites, kit stores"),
-    ("volleyball",   "Volleyball",   "Team, tournament and school sites"),
-    ("field-hockey", "Field hockey", "Club sites, fixtures, stick and kit stores"),
-    ("ice-hockey",   "Ice hockey",   "Team, rink and league sites, jersey stores"),
+    ("table-tennis", "Table tennis", "More players in your classes, more blades and rubbers sold"),
+    ("football",     "Football",     "More trial sign-ups, more kit sold"),
+    ("cricket",      "Cricket",      "Fixtures and results that are easy to find, and more members joining"),
+    ("volleyball",   "Volleyball",   "More team sign-ups and tournament entries"),
+    ("field-hockey", "Field hockey", "More members, more sticks and kit sold"),
+    ("ice-hockey",   "Ice hockey",   "More fans at games, more jerseys sold"),
 ]
 
 # Faint line icons for the image placeholder, one per sport.
@@ -173,7 +173,7 @@ def header(current, over_hero=False):
   <div class="wrap hdr__in">
     <a class="mark" href="index.html" aria-label="Akintayo, home">AKINTAYO<i></i></a>
     <nav class="nav" aria-label="Primary">{links}</nav>
-    <div class="hdr__cta">{btn("Start a project", mail(), "primary" if not over_hero else "pear")}</div>
+    <div class="hdr__cta">{btn("Get my free demo", mail("Free demo request"), "primary" if not over_hero else "pear")}</div>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
@@ -188,12 +188,12 @@ def header(current, over_hero=False):
 def cta():
     return f"""<section class="cta">
   <div class="wrap">
-    <p class="label" data-reveal style="color:var(--pear)">Have a project?</p>
+    <p class="label" data-reveal style="color:var(--pear)">Want more members or sales?</p>
     <h2 class="cta__h" data-reveal>LET&rsquo;S <em class="it">play.</em></h2>
     <a class="cta__mail" href="{mail()}" data-reveal>{EMAIL}</a>
     <div class="cta__row" data-reveal>
-      <p>Tell me about your team, club or store. I&rsquo;ll look properly and reply with scope and price in writing.</p>
-      {btn("Start a project", mail(), "light")}
+      <p>Send me your website. I&rsquo;ll show you where it&rsquo;s losing people and build you a free demo of the fix.</p>
+      {btn("Get my free demo", mail("Free demo request"), "light")}
     </div>
   </div>
 </section>"""
@@ -223,8 +223,8 @@ def footer():
   </div>
 </footer>
 <div class="sticky" aria-hidden="false">
-  <span style="font-size:.9rem">Have a project?</span>
-  {btn("Start", mail(), "light")}
+  <span style="font-size:.9rem">Want more members or sales?</span>
+  {btn("Free demo", mail("Free demo request"), "light")}
 </div>"""
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -290,14 +290,30 @@ def build_home():
           '<em>volleyball</em><span>FIELD HOCKEY</span><em>ice hockey</em>')
 
     services = [
-        ("01", "Website design from scratch", "New clubs, academies, coaches and brands launching direct."),
-        ("02", "Ecommerce website design", "Stores for equipment, kits and gear that make buying easy."),
-        ("03", "Website redesign", "A new look and a clearer path, without losing your content."),
-        ("04", "Conversion optimisation", "More sign-ups and sales from the traffic you already have."),
+        ("01", "More members and students", "For clubs, academies and coaches whose site looks fine but doesn&rsquo;t fill sessions."),
+        ("02", "More sales online", "For stores and pro shops that get visitors but lose them before checkout."),
+        ("03", "A site that sells from day one", "For new clubs, academies, coaches and brands launching direct."),
+        ("04", "Fix the leaks", "For sports businesses with real traffic and a sign-up or sales rate that has stalled."),
     ]
     scols = "".join(f'<div class="scol" data-reveal><p class="scol__n">{n}</p>'
                     f'<h3 class="scol__t">{t}</h3><p class="scol__d">{d}</p></div>'
                     for n, t, d in services)
+
+    fears = [
+        ("01", "&ldquo;What if I don&rsquo;t like it?&rdquo;",
+         "You see your full demo, every page, before you pay anything. If it&rsquo;s not right, you walk away and owe nothing."),
+        ("02", "&ldquo;What if it drags on for months?&rdquo;",
+         "You get a clear roadmap with dates from day one, agreed before any work starts."),
+        ("03", "&ldquo;What if you disappear halfway?&rdquo;",
+         "You work with me directly, start to finish. No account managers, no hand-offs. I reply within 48 hours on working days."),
+        ("04", "&ldquo;What if it looks good but nobody joins?&rdquo;",
+         "We count members, bookings or orders before and after, so you can see exactly what changed."),
+        ("05", "&ldquo;What if I get locked in?&rdquo;",
+         "It&rsquo;s your site, your domain and your keys. You get a clean handover."),
+    ]
+    fearsh = "".join(f'<div class="scol" data-reveal><p class="scol__n">{a}</p>'
+                     f'<h3 class="scol__t">{b}</h3><p class="scol__d">{c}</p></div>'
+                     for a, b, c in fears)
 
     jsonld = """<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Akingbehin Akintayo",
@@ -313,25 +329,25 @@ def build_home():
   <div class="hero__strip" aria-hidden="true">
     <div class="mqv"><div class="mqv__t">AKINTAYO &copy; SPORTS WEB DESIGN &copy; AKINTAYO &copy; SPORTS WEB DESIGN &copy;</div></div>
   </div>
-  <a class="hero__badge" href="contact.html" aria-label="Available for projects worldwide. Get in touch.">
+  <a class="hero__badge" href="contact.html" aria-label="Free demo before you pay, worldwide. Get in touch.">
     <svg viewBox="0 0 158 158" aria-hidden="true">
       <defs><path id="bcirc" d="M79,79 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
       <g class="spin"><text font-family="Martian Mono, monospace" font-size="11" letter-spacing="2.2" fill="currentColor">
-        <textPath href="#bcirc">AVAILABLE FOR PROJECTS &#8226; WORLDWIDE &#8226; </textPath>
+        <textPath href="#bcirc">FREE DEMO BEFORE YOU PAY &#8226; WORLDWIDE &#8226; </textPath>
       </text></g>
     </svg>
     <span class="mid" aria-hidden="true">{ARROW}</span>
   </a>
   <div class="wrap hero__in">
-    <h1 class="xl hero__h"><span class="ln"><span>WEBSITES</span></span><span class="ln"><span>BUILT FOR</span></span><span class="ln"><span>THE <em class="it">game.</em></span></span></h1>
-    <p class="hero__lead">Websites for clubs, academies, brands and stores in table tennis, football, cricket, volleyball and hockey.</p>
+    <h1 class="xl hero__h"><span class="ln"><span>WEBSITES</span></span><span class="ln"><span>THAT WIN</span></span><span class="ln"><span>YOU <em class="it">players.</em></span></span></h1>
+    <p class="hero__lead">I help clubs, academies and stores in table tennis and other sports turn website visitors into members, students and sales. Not just a nicer-looking site. More people through the door and more orders coming in.</p>
     <div class="hero__btns">
-      {btn("See the work", "work.html", "light")}
-      {btn("Start a project", mail(), "outline")}
+      {btn("See the results", "work.html", "light")}
+      {btn("Get my free demo", mail("Free demo request"), "outline")}
     </div>
     <div class="hero__micro">
-      <span>Osun State, Nigeria &mdash; <span data-clock>03:16 AM GMT+1</span></span>
-      <span>Sports web design</span>
+      <span>Osun State, Nigeria &middot; <span data-clock>03:16 AM GMT+1</span></span>
+      <span>Free demo before you pay</span>
       <span>Scroll &darr;</span>
     </div>
   </div>
@@ -341,26 +357,27 @@ def build_home():
 
 <section class="sect">
   <div class="wrap">
-    <p class="label" data-reveal>( 01 ) &mdash; Studio</p>
-    <p class="statement" data-reveal style="margin-top:1.6rem">I design and build websites for sports <em class="it">clubs, academies, brands and stores</em> &mdash; so players, parents and fans find what they need in seconds.</p>
+    <p class="label" data-reveal>( 01 ) &mdash; Results</p>
+    <p class="statement" data-reveal style="margin-top:1.6rem">Most sports websites look fine and still <em class="it">lose people.</em></p>
+    <p class="lead body" data-reveal style="margin-top:1.8rem;max-width:58ch">A parent can&rsquo;t find the class times. A player can&rsquo;t see the shipping cost. They leave, and you never even know they were there. I find where your visitors drop off and fix it, so more of them join, book or buy.</p>
     <div class="stats">
-      <div class="stat" data-reveal><p class="stat__v" data-count="163" data-pre="+" data-post="%">+163%</p><p class="stat__l">completed orders a month at TableTennisStore.us</p></div>
+      <div class="stat" data-reveal><p class="stat__v" data-count="163" data-pre="+" data-post="%">+163%</p><p class="stat__l">completed orders a month at TableTennisStore.us, up from 234 to 615</p></div>
       <div class="stat" data-reveal><p class="stat__v" data-count="93" data-post="%">93%</p><p class="stat__l">of carts reached checkout, up from 52% before the redesign</p></div>
-      <div class="stat" data-reveal><p class="stat__v" data-count="6">6</p><p class="stat__l">sports I design for &mdash; one designer, start to finish</p></div>
+      <div class="stat" data-reveal><p class="stat__v">$0</p><p class="stat__l">what you pay to see your full demo first</p></div>
     </div>
   </div>
 </section>
 
 <section class="sect sect--tight">
   <div class="wrap">
-    {shead("( 02 ) &mdash; Top projects", '<h2 class="tl">TWO FLAGSHIP<br><em class="it">sites.</em></h2>', link=("All work (5)", "work.html"))}
+    {shead("( 02 ) &mdash; Top projects", '<h2 class="tl">TWO RESULTS YOU CAN<br><em class="it">check.</em></h2>', link=("All work (5)", "work.html"))}
     <div class="pcards">
       <a class="pcard" href="fremont-table-tennis.html" data-reveal>
         <span class="pcard__img">{img("fremont-home-desktop.jpg","Fremont Table Tennis Academy homepage after the redesign",1365,1238)}</span>
         <span class="pcard__meta"><span>
           <span class="label">01 &mdash; Table tennis &middot; Club &amp; academy</span>
           <span class="ts pcard__t" style="display:block">Fremont Table Tennis Academy</span>
-          <span class="pcard__d">A full redesign built around one question: which class is right for me?</span>
+          <span class="pcard__d">Parents now see the classes, camps and phone number on the first screen.</span>
         </span>{circ()}</span>
       </a>
       <a class="pcard" href="table-tennis-usa.html" data-reveal>
@@ -368,23 +385,36 @@ def build_home():
         <span class="pcard__meta"><span>
           <span class="label">02 &mdash; Table tennis &middot; Ecommerce</span>
           <span class="ts pcard__t" style="display:block">TableTennisStore.us</span>
-          <span class="pcard__d">Shopify redesign and conversion work. Completed orders up 163%.</span>
+          <span class="pcard__d">From 234 to 615 completed orders a month.</span>
         </span>{circ()}</span>
       </a>
     </div>
   </div>
 </section>
 
+<section class="sect sect--tight">
+  <div class="wrap">
+    {shead("( 03 ) &mdash; The cost of waiting", '<h2 class="tl">WHAT DOING NOTHING<br><em class="it">costs.</em></h2>')}
+    <div class="split" style="margin-top:clamp(1.6rem,4vw,2.6rem)">
+      <p class="lead body" data-reveal>Before the redesign, TableTennisStore.us turned 1.43% of its visits into orders. Three months later, with about the same number of visitors, it turns 3.96% of them into orders. That&rsquo;s 615 completed orders a month instead of 234, from the same traffic.</p>
+      <div>
+        <p class="lead body" data-reveal>Every month your website loses visitors, those members and sales go to whoever made it easier. So ask yourself one honest question: what happens if your website stays exactly as it is for another year?</p>
+        <div data-reveal style="margin-top:1.8rem">{btn("Find out what yours is losing", "contact.html", "primary")}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sect moon">
   <div class="wrap">
-    {shead("( 03 ) &mdash; Sports", '<h2 class="tl">ONE DESIGNER.<br><em class="it">Six sports.</em></h2>')}
+    {shead("( 04 ) &mdash; Sports", '<h2 class="tl">ONE DESIGNER.<br><em class="it">Six sports.</em></h2>')}
     <div>{sports_rows}</div>
   </div>
 </section>
 
 <section class="sect">
   <div class="wrap">
-    {shead("( 04 ) &mdash; Services", '<h2 class="tl">WHAT I<br><em class="it">do.</em></h2>', link=("All services", "services.html"))}
+    {shead("( 05 ) &mdash; Services", '<h2 class="tl">WHAT YOU<br><em class="it">get.</em></h2>', link=("All services", "services.html"))}
     <div class="grid g-4">{scols}</div>
   </div>
 </section>
@@ -393,7 +423,7 @@ def build_home():
   <div class="wrap">
     <div class="split--41 split">
       <div>
-        <p class="label" data-reveal>( 05 ) &mdash; Client story</p>
+        <p class="label" data-reveal>( 06 ) &mdash; Client story</p>
         <h2 class="tm" data-reveal style="margin-top:1.2rem;font-size:clamp(2rem,4vw,3.25rem)">IN THEIR<br><em class="it" style="color:var(--pear);white-space:nowrap">own words.</em></h2>
         <p class="body" data-reveal style="margin-top:1.4rem;max-width:34ch">Two clients, on camera, in their own words.</p>
       </div>
@@ -407,6 +437,13 @@ def build_home():
   </div>
 </section>
 
+<section class="sect sect--tight">
+  <div class="wrap">
+    {shead("( 07 ) &mdash; What if&hellip;", '<h2 class="tl">NO NASTY<br><em class="it">surprises.</em></h2>')}
+    <div class="grid g-3" style="margin-top:clamp(1.6rem,4vw,2.6rem)">{fearsh}</div>
+  </div>
+</section>
+
 <dialog class="lbx" id="videoDialog" aria-label="Client video testimonial">
   <button class="lbx__x" type="button" aria-label="Close the video">&times;</button>
   <video controls playsinline preload="none" style="aspect-ratio:9/16;max-height:82vh;width:auto;margin-inline:auto"></video>
@@ -414,9 +451,10 @@ def build_home():
 
 {cta()}
 """
-    return page("index.html", "Akintayo — Sports Web Design for Clubs, Brands & Stores",
-                "Websites for sports clubs, academies, brands and stores — table tennis, football, "
-                "cricket, volleyball and hockey. Designed and built by Akintayo.",
+    return page("index.html",
+                "Akintayo: Websites That Win Sports Clubs More Members and Stores More Sales",
+                "I turn website visitors into members, students and sales for table tennis and "
+                "sports clubs, academies and stores. See your full demo free before you pay.",
                 "index.html", body, jsonld=jsonld, over_hero=True)
 
 
@@ -435,23 +473,23 @@ def slot_prev(sid):
 PROJECTS = [
     dict(href="fremont-table-tennis.html", sport="table-tennis", pill="Top project",
          label="Table tennis &middot; Club &amp; academy", name="Fremont Table Tennis Academy",
-         line="Redesign", im=("fremont-home-desktop.jpg", 1365, 1238),
+         line="Classes, camps and phone number on the first screen &middot; Redesign", im=("fremont-home-desktop.jpg", 1365, 1238),
          alt="Fremont Table Tennis Academy homepage after the redesign"),
     dict(href="table-tennis-usa.html", sport="table-tennis", pill="Top project",
          label="Table tennis &middot; Ecommerce", name="TableTennisStore.us",
-         line="Shopify &middot; +163% completed orders", im=("tts-desk-c.jpg", 1364, 1098),
+         line="+163% completed orders a month &middot; Shopify", im=("tts-desk-c.jpg", 1364, 1098),
          alt="TableTennisStore.us homepage"),
     dict(href="gewo-usa.html", sport="table-tennis", pill=None,
          label="Table tennis &middot; Manufacturer store", name="GEWO USA",
-         line="Shopify &middot; 1.2s largest paint, zero layout shift", im=("gewo-home.jpg", 1365, 1180),
+         line="Main content shows in 1.2 seconds, nothing jumps around &middot; Shopify", im=("gewo-home.jpg", 1365, 1180),
          alt="GEWO USA homepage"),
     dict(href="octagon.html", sport="football", pill=None,
          label="Football &middot; Sports marketing", name="Octagon",
-         line="Website design", im=("octagon-home.jpg", 1440, 900),
+         line="Three audiences, one clear path each &middot; Website design", im=("octagon-home.jpg", 1440, 900),
          alt="Octagon website"),
     dict(href="starting-eleven.html", sport="football", pill=None,
          label="Football &middot; Retail store", name="Starting Eleven",
-         line="Shopify &middot; Lexington, KY", im=("starting-eleven-home.jpg", 1440, 640),
+         line="A shop and a subscription in one storefront &middot; Shopify", im=("starting-eleven-home.jpg", 1440, 640),
          alt="Starting Eleven online store"),
 ]
 
@@ -472,14 +510,14 @@ def build_work():
     cards = "".join(project_card(p) for p in PROJECTS)
     tile = f"""<div class="ctatile" data-reveal>
   <p class="label" style="color:var(--pear)">Your project next</p>
-  <h3>GOT A TEAM, CLUB OR <em class="it">store?</em></h3>
-  <div>{btn("Start a project", mail(), "light")}</div>
+  <h3>WANT RESULTS LIKE <em class="it">these?</em></h3>
+  <div>{btn("Get my free demo", mail("Free demo request"), "light")}</div>
 </div>"""
     body = f"""
 <section class="sect sect--tight">
   <div class="wrap">
     <p class="label" data-reveal>( Work ) &mdash; Five projects</p>
-    <h1 class="xl" data-reveal style="margin-top:1.4rem">SELECTED<br><em class="it">work.</em></h1>
+    <h1 class="xl" data-reveal style="margin-top:1.4rem">RESULTS, NOT JUST<br><em class="it">work.</em></h1>
     <div class="filters" style="margin-top:clamp(2.4rem,6vw,4rem)" role="group" aria-label="Filter projects by sport">
       <button type="button" data-filter="all" aria-pressed="true">All &mdash; 5</button>
       <button type="button" data-filter="table-tennis" aria-pressed="false">Table tennis &mdash; 3</button>
@@ -489,17 +527,18 @@ def build_work():
   </div>
 </section>
 """
-    return page("work.html", "Selected Work — Akintayo",
-                "Five sports website projects: Fremont Table Tennis Academy, TableTennisStore.us, "
-                "GEWO USA, Octagon and Starting Eleven.",
+    return page("work.html", "Results, Not Just Work — Akintayo",
+                "Five sports website projects and what they changed, including +163% completed "
+                "orders a month at TableTennisStore.us and a full redesign for Fremont Table "
+                "Tennis Academy.",
                 "work.html", body, og="og-fremont.jpg")
 
 
 # =================================================================== SPORTS ==
 SPORT_PAGE = [
     ("table-tennis", "Table tennis", "Specialist", "01",
-     "My home sport. I know how a player chooses a blade, a rubber and a sponge thickness "
-     "&mdash; and how a club fills its classes.",
+     "My home sport. I know how a player chooses a blade, a rubber and a sponge thickness, "
+     "and how a club fills its classes.",
      ["Equipment stores for blades, rubbers, tables", "Club, academy and coaching websites",
       "Class booking, leagues and tournaments"]),
     ("football", "Football", "Proven", "02",
@@ -555,8 +594,8 @@ def build_sports():
 <section class="sect sect--tight">
   <div class="wrap">
     <p class="label" data-reveal>( Sports ) &mdash; Six of them</p>
-    <h1 class="xl" data-reveal style="margin-top:1.4rem">ONE DESIGNER.<br><em class="it">Six sports.</em></h1>
-    <p class="lead body" data-reveal style="margin-top:1.8rem;max-width:52ch">Every sport has its own buyers, fans and habits. A rubber is specified, a class is booked, a fixture is checked, a jersey is browsed. I design around what your audience actually does.</p>
+    <h1 class="xl" data-reveal style="margin-top:1.4rem">YOUR SPORT.<br><em class="it">Your people.</em></h1>
+    <p class="lead body" data-reveal style="margin-top:1.8rem;max-width:52ch">Every sport has its own buyers, fans and habits. A rubber is specified, a class is booked, a fixture is checked, a jersey is browsed. I design around what your audience actually does, so more of them join, book or buy.</p>
   </div>
 </section>
 
@@ -574,63 +613,75 @@ def build_sports():
 
 {cta()}
 """
-    return page("sports.html", "Sports — Akintayo",
-                "Websites for table tennis, football, cricket, volleyball, field hockey and ice "
-                "hockey — clubs, academies, brands, stores, coaches and leagues.",
+    return page("sports.html", "Six Sports, One Designer — Akintayo",
+                "More members and more sales for table tennis, football, cricket, volleyball, "
+                "field hockey and ice hockey: clubs, academies, brands, stores, coaches and leagues.",
                 "sports.html", body)
 
 
 # ================================================================= SERVICES ==
 SERVICES = [
-  ("01", "Website design from scratch",
-   "New clubs and academies, coaches, event organisers, distributors and brands launching direct.",
-   ["Page structure", "Visual design and design system", "Full build and launch",
-    "Mobile and performance", "Domain and DNS setup, handover"]),
-  ("02", "Ecommerce website design",
-   "Equipment brands, sports retailers, manufacturer-owned stores, distributors and clubs with a pro shop.",
-   ["Catalogue and collection structure", "Product pages built for specs and sizes",
-    "Filtering and search", "Cart and checkout flow", "Shopify and Liquid customisation"]),
-  ("03", "Website redesign",
-   "Sites that outgrew their design, teams after a rebrand, and sites whose builder is gone.",
-   ["Audit of what works and what doesn&rsquo;t", "Redesign around your audience&rsquo;s path",
-    "URL and content preserved", "Safe migration, no lost product data",
-    "Before-and-after measurement"]),
-  ("04", "Conversion optimisation",
-   "Sports businesses with real traffic and a sign-up or sales rate that has stalled.",
-   ["Journey mapping: browse &rarr; buy, book or join", "Product and collection page work",
-    "Cart and checkout friction removed", "Trust, shipping and returns clarity",
-    "Analytics and monthly reporting"]),
+  ("01", "More members and students", "Website redesign",
+   "For clubs, academies and coaches whose site looks fine but doesn&rsquo;t fill sessions.",
+   ["A clear report of where you&rsquo;re losing visitors",
+    "A site built around the way parents and players actually decide",
+    "Your content and your Google rankings kept",
+    "A safe move across, with nothing lost",
+    "Numbers before and after, so you can see what changed"]),
+  ("02", "More sales online", "Ecommerce website design",
+   "For equipment brands, stores and pro shops that get visitors but lose them before checkout.",
+   ["Shoppers find the right gear without digging",
+    "Product pages that answer the spec and size questions",
+    "Filters and search that get people to the right bat, blade or boot",
+    "Fewer people giving up at checkout",
+    "A Shopify store shaped around your catalogue, not a template"]),
+  ("03", "A site that sells from day one", "Website design from scratch",
+   "For new clubs, academies, coaches, event organisers and brands launching direct.",
+   ["A clear path from landing to joining or buying",
+    "A look that matches the level you compete at",
+    "Built and launched, not just drawn",
+    "Fast on a phone, where most of your visitors are",
+    "Your domain set up and handed over to you"]),
+  ("04", "Fix the leaks", "Conversion optimisation",
+   "For sports businesses with real traffic and a sign-up or sales rate that has stalled.",
+   ["We follow the route from browsing to buying, booking or joining",
+    "Product and collection pages that stop losing people",
+    "Checkout friction removed",
+    "Shipping, returns and trust made obvious before they hesitate",
+    "A monthly report showing new members, bookings or sales"]),
 ]
 
 def build_services():
     rows = ""
-    for n, title, who, items in SERVICES:
+    for n, title, alias, who, items in SERVICES:
         lis = "".join(f"<li>{x}</li>" for x in items)
         rows += f"""<div class="srv" data-reveal>
-  <div><p class="srv__n">{n}</p><h2 class="tm">{title}</h2></div>
+  <div><p class="srv__n">{n}</p><h2 class="tm">{title}</h2>
+    <p class="srv__for" style="margin-top:.9rem">{alias}</p></div>
   <div><p class="label">For</p><p class="srv__for" style="margin-top:.8rem">{who}</p></div>
   <ul>{lis}</ul>
 </div>"""
 
-    steps = [("1", "Learn your game", "Your sport, your audience, your catalogue or class list."),
-             ("2", "Map the journey", "How a visitor goes from landing to buying, booking or joining."),
-             ("3", "Design and build", "Pages designed and coded by the same person."),
-             ("4", "Measure and refine", "Real numbers, reported month over month.")]
+    steps = [("1", "Discovery call", "We find out what you want more of, and what&rsquo;s stopping it."),
+             ("2", "Your free demo", "I audit your site and build the new one as a demo, every page. You pay nothing to see it."),
+             ("3", "Launch", "Once you&rsquo;re happy, your new site goes live on your domain. Half on demo approval, half at launch."),
+             ("4", "Growth", "We track joins, bookings and orders, and keep improving what works.")]
     stepsh = "".join(f'<div class="step" data-reveal><p class="step__n">{n}</p>'
                      f'<h3 class="step__t">{t}</h3><p class="step__d">{d}</p></div>'
                      for n, t, d in steps)
 
-    incl = ["Mobile-ready", "Fast loading", "SEO structure",
-            "Analytics and conversion tracking", "Meta Business integration", "You stay in control"]
+    incl = ["Works perfectly on phones", "Loads fast", "Easy to find on Google",
+            "Tracking that shows you who joined and bought",
+            "Meta (Facebook and Instagram) connected", "You own everything"]
     inclh = "".join(f'<div class="scol" data-reveal style="padding-top:1rem">'
                     f'<p style="font-weight:500">{x}</p></div>' for x in incl)
 
     body = f"""
 <section class="sect sect--tight">
   <div class="wrap">
-    <p class="label" data-reveal>( Services ) &mdash; Four, and only four</p>
-    <h1 class="xl" data-reveal style="margin-top:1.4rem">WHAT I<br><em class="it">do.</em></h1>
-    <p class="lead body" data-reveal style="margin-top:1.8rem;max-width:50ch">Four focused services, each shaped around how a club, coach, brand or store really earns &mdash; signing up players, selling gear, filling classes.</p>
+    <p class="label" data-reveal>( Services ) &mdash; Four ways to grow</p>
+    <h1 class="xl" data-reveal style="margin-top:1.4rem">WHAT YOU<br><em class="it">get.</em></h1>
+    <p class="lead body" data-reveal style="margin-top:1.8rem;max-width:50ch">Every service is built around one thing: more people joining, booking or buying. Here&rsquo;s what that looks like for you.</p>
   </div>
 </section>
 
@@ -639,32 +690,33 @@ def build_services():
 <section class="sect moon">
   <div class="wrap">
     <p class="label" data-reveal>How it works</p>
-    <h2 class="tl" data-reveal style="margin-top:1.2rem;margin-bottom:clamp(2.4rem,5vw,4rem)">FOUR <em class="it">steps.</em></h2>
+    <h2 class="tl" data-reveal style="margin-top:1.2rem;margin-bottom:clamp(2.4rem,5vw,4rem)">YOUR <em class="it">roadmap.</em></h2>
     <div class="steps">{stepsh}</div>
   </div>
 </section>
 
 <section class="sect sect--tight">
   <div class="wrap">
-    <p class="label" data-reveal style="margin-bottom:1.6rem">Every site includes</p>
+    <p class="label" data-reveal style="margin-bottom:1.6rem">Every site comes with</p>
     <div class="grid g-3">{inclh}</div>
   </div>
 </section>
 
 {cta()}
 """
-    return page("services.html", "Services — Akintayo",
-                "Website design from scratch, ecommerce design, website redesign and conversion "
-                "optimisation for sports clubs, academies, brands and stores.",
+    return page("services.html", "Services — More Members, More Sales | Akintayo",
+                "Four ways to grow a sports club, academy or store: more members and students, "
+                "more sales online, a site that sells from day one, and fixing the leaks. "
+                "Free demo before you pay.",
                 "services.html", body)
 
 
 # ==================================================================== ABOUT ==
 def build_about():
-    how = [("Proof over adjectives", "Real numbers from real stores, not vague promises."),
-           ("Audience first", "Players, parents and fans come before decoration."),
-           ("Build it, don&rsquo;t just draw it", "Every design ships as working, fast code."),
-           ("You stay in control", "A clean handover &mdash; your site, your keys.")]
+    how = [("Proof, not promises", "Real numbers from real stores, not vague promises."),
+           ("One person, start to finish", "No account managers, no hand-offs, no being ghosted."),
+           ("Built around your players, parents and fans", "Not decoration. The people who join and buy come first."),
+           ("You stay in control", "Your site, your domain, your keys.")]
     howh = "".join(f'<div class="scol" data-reveal><h3 class="scol__t">{t}</h3>'
                    f'<p class="scol__d">{d}</p></div>' for t, d in how)
     tools = ["Shopify &amp; Liquid", "Ecommerce UX &amp; CRO", "SEO structure",
@@ -674,7 +726,7 @@ def build_about():
     body = f"""
 <section class="sect sect--tight">
   <div class="wrap">
-    <p class="label" data-reveal>( About ) &mdash; A designer who picked sport on purpose</p>
+    <p class="label" data-reveal>( About ) &mdash; Who you&rsquo;ll be working with</p>
     <h1 class="xl" data-reveal style="margin-top:1.4rem">HI, I&rsquo;M<br><em class="it">Akintayo.</em></h1>
   </div>
 </section>
@@ -696,8 +748,8 @@ def build_about():
       <div>
         <p class="lead" data-reveal style="font-size:clamp(1.2rem,2.1vw,1.875rem);line-height:1.35">I&rsquo;m a web designer and developer from Osun State, Nigeria, building websites for sports businesses around the world.</p>
         <div class="body" data-reveal style="margin-top:2rem;display:grid;gap:1.2rem;max-width:58ch">
-          <p>I started in table tennis &mdash; stores, clubs and coaches &mdash; and learned how players actually choose a blade, a class or a coach. Now I bring that same care to football, cricket, volleyball and hockey.</p>
-          <p>When you work with me you work with one person: I read your email, go through your site, design the pages and write the code. No account managers, no hand-offs.</p>
+          <p>I started in table tennis, with stores, clubs and coaches, and learned how players actually choose a blade, a class or a coach. Now I bring that same care to football, cricket, volleyball and hockey.</p>
+          <p>When you work with me you work with one person. I read your email, go through your site, design the pages and write the code. No account managers, no hand-offs, and nobody disappearing on you.</p>
         </div>
         <hr class="rule" style="margin:2.4rem 0 1.6rem">
         <p class="label" data-reveal>Off the clock</p>
@@ -709,7 +761,7 @@ def build_about():
 
 <section class="sect sect--tight">
   <div class="wrap">
-    <p class="label" data-reveal style="margin-bottom:2rem">How I work</p>
+    <p class="label" data-reveal style="margin-bottom:2rem">What you can count on</p>
     <div class="grid g-2">{howh}</div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(2.4rem,5vw,3.6rem)" data-reveal>{toolsh}</div>
   </div>
@@ -717,24 +769,25 @@ def build_about():
 
 {cta()}
 """
-    return page("about.html", "About — Akintayo",
-                "Akingbehin Akintayo, a web designer and developer in Osun State, Nigeria, "
-                "building websites for sports clubs, academies, brands and stores worldwide.",
+    return page("about.html", "About — Who You\u2019ll Be Working With | Akintayo",
+                "Akingbehin Akintayo, a web designer and developer in Osun State, Nigeria. "
+                "One person, start to finish, building websites that win sports clubs more "
+                "members and stores more sales.",
                 "about.html", body, og="akintayo-seated.jpg")
 
 
 # ================================================================== CONTACT ==
 def build_contact():
-    steps = [("01", "You email", "A few lines about your site and the problem."),
-             ("02", "I look properly", "I go through your site before I reply."),
-             ("03", "Scope and price", "In writing, with no surprises.")]
+    steps = [("01", "You tell me what you want", "A few lines about your site and what you want more of."),
+             ("02", "I find what&rsquo;s stopping it", "I go through your site properly before I reply."),
+             ("03", "You see your free demo", "The new site, every page, before you pay anything.")]
     stepsh = "".join(f'<div class="step" data-reveal><p class="step__n">{n}</p>'
                      f'<h3 class="step__t">{t}</h3><p class="step__d">{d}</p></div>'
                      for n, t, d in steps)
     body = f"""
 <section class="sect sect--tight">
   <div class="wrap">
-    <p class="label" data-reveal>( Contact ) &mdash; Email only, no forms to lose</p>
+    <p class="label" data-reveal>( Contact ) &mdash; Start with a free demo</p>
     <h1 class="xl" data-reveal style="margin-top:1.4rem">LET&rsquo;S<br><em class="it">connect.</em></h1>
   </div>
 </section>
@@ -743,7 +796,7 @@ def build_contact():
   <div class="wrap">
     <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
       <div data-reveal>
-        <p class="lead">Tell me about your team, club or store and what isn&rsquo;t working. I&rsquo;ll look properly and reply with scope and price in writing.</p>
+        <p class="lead">Tell me what you want more of, and what&rsquo;s getting in the way. I&rsquo;ll look at your site properly and reply within 48 hours with what I&rsquo;d change, and whether a free demo makes sense for you.</p>
         <dl class="dl" style="margin-top:clamp(2rem,4vw,3.4rem)">
           <dt>Email</dt><dd><a href="{mail()}" style="text-decoration:none;border-bottom:1px solid var(--line)">{EMAIL}</a></dd>
           <dt>Based in</dt><dd>Osun State, Nigeria<br>Working worldwide</dd>
@@ -751,17 +804,19 @@ def build_contact():
         </dl>
       </div>
       <div class="fcard" data-reveal>
-        <p class="label">Start a project &mdash; opens an email</p>
-        <form id="projectForm" action="{mail()}" method="get" style="margin-top:1.8rem">
-          <label for="f-site">My website</label>
+        <p class="label">Start with a free demo &middot; opens an email</p>
+        <form id="projectForm" action="{mail("Free demo request")}" method="get" style="margin-top:1.8rem">
+          <label for="f-site">Your website</label>
           <input id="f-site" name="site" type="text" placeholder="https://" autocomplete="url">
-          <label for="f-biz">My sport and business</label>
-          <input id="f-biz" name="biz" type="text" placeholder="Club, academy, brand or store">
-          <label for="f-prob">What is not working</label>
-          <textarea id="f-prob" name="problem" rows="3" placeholder="Tell me about the problem..."></textarea>
-          <label for="f-when">Timeline</label>
-          <input id="f-when" name="when" type="text" placeholder="When would you like to launch?">
-          <button class="btn" type="submit"><span>Send email</span>{ARROW}</button>
+          <label for="f-want">What do you want more of?</label>
+          <input id="f-want" name="want" type="text" placeholder="Members, students, bookings, sales">
+          <label for="f-prob">What&rsquo;s getting in the way right now?</label>
+          <textarea id="f-prob" name="problem" rows="3" placeholder="Tell me what is not working..."></textarea>
+          <label for="f-cost">What happens if nothing changes this year?</label>
+          <textarea id="f-cost" name="cost" rows="2" placeholder="Lost members, lost sales, a season gone..."></textarea>
+          <label for="f-when">When would you like the new site live?</label>
+          <input id="f-when" name="when" type="text" placeholder="A month, a season, before the next intake">
+          <button class="btn" type="submit"><span>Send and get my free demo</span>{ARROW}</button>
           <p class="fcard__note">This opens your email app.</p>
         </form>
       </div>
@@ -773,9 +828,9 @@ def build_contact():
   <div class="wrap"><div class="steps" style="grid-template-columns:repeat(3,minmax(0,1fr))">{stepsh}</div></div>
 </section>
 """
-    return page("contact.html", "Contact — Akintayo",
-                "Email Akintayo about your sports website. No forms to lose, no calls to book — "
-                "one email and a reply with scope and price in writing.",
+    return page("contact.html", "Contact — Start With a Free Demo | Akintayo",
+                "Tell me what you want more of and what is getting in the way. I reply within "
+                "48 hours with what I would change, and whether a free demo makes sense for you.",
                 "contact.html", body)
 
 
@@ -827,11 +882,11 @@ def build_fremont():
   <div class="wrap">
     <div class="split">
       <div>
-        <p class="label" data-reveal>The brief</p>
+        <p class="label" data-reveal>The problem</p>
         <h2 class="tm" data-reveal style="margin-top:1rem">WHICH CLASS IS <em class="it">right for me?</em></h2>
       </div>
       <div data-reveal>
-        <p class="lead body">An award-winning academy with two locations, classes for ages 3 to adult, camps, weekly leagues and a pro shop. Every visitor arrives with the same question &mdash; so the redesign answers it first.</p>
+        <p class="lead body">An award-winning academy with two locations, classes for ages 3 to adult, camps, weekly leagues and a pro shop. Every visitor arrives with the same question, so the redesign answers it first.</p>
       </div>
     </div>
     <div class="grid g-3" style="margin-top:clamp(2.6rem,6vw,4.6rem)">{featsh}</div>
@@ -863,12 +918,12 @@ def build_fremont():
   <div class="wrap">
     <div class="result-box" data-reveal>
       <div>
-        <p class="label">Result</p>
+        <p class="label">What changed for parents</p>
         <h2 class="ts" style="margin-top:.8rem">The before and after are both on this page.</h2>
       </div>
       <div>
         <p class="body">A parent landing on the old site had to work out where to go. On the new one the classes, the camps and the phone number are the first things on the screen, and the academy finally reads the way it talks about itself.</p>
-        <p class="body" style="margin-top:1rem">No sign-up figure is published here. The academy&rsquo;s numbers are theirs, not mine &mdash; so drag the slider above and judge this one on the work.</p>
+        <p class="body" style="margin-top:1rem">No sign-up figure is published here. The academy&rsquo;s numbers are theirs, not mine, so drag the slider above and judge this one on the work.</p>
       </div>
     </div>
   </div>
@@ -903,7 +958,7 @@ def build_ttusa():
         f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td></tr>"
         for a, b, c, d, e, f in rows)
 
-    changes = [("01", "Homepage", "Rebuilt around brand discovery &mdash; Butterfly, GEWO, Stiga, Victas."),
+    changes = [("01", "Homepage", "Rebuilt around brand discovery: Butterfly, GEWO, Stiga, Victas."),
                ("02", "Trust", "Trust signals added where shoppers hesitate."),
                ("03", "Product pages", "Reworked so variants are clear."),
                ("04", "Shipping", "Options rebuilt, plus a free-shipping bar at $75.")]
@@ -925,7 +980,7 @@ def build_ttusa():
     <p class="label" data-reveal>The result</p>
     <div class="bignum" data-reveal style="margin-top:1.4rem">
       <p class="bignum__v" data-count="163" data-pre="+" data-post="%">+163%</p>
-      <p class="bignum__d">more completed orders a month &mdash; from 234 in July to 615 in the 30 days to 4 November 2026.</p>
+      <p class="bignum__d">Same store, about the same number of visitors, 381 more completed orders every month. From 234 in July to 615 in the 30 days to 4 November 2026.</p>
     </div>
 
     <div class="dtable-wrap" data-reveal>
@@ -989,7 +1044,7 @@ def build_ttusa():
       <div>
         <p class="body">The conversion rate moved from 1.43% to 3.96% on a store that was already taking orders every day. The sales figures behind that are the client&rsquo;s, not mine, so I am not putting them on a public page.</p>
         <p class="body" style="margin-top:1rem">If that is the number you actually care about, book a short call. I will open the real dashboard on screen and walk you through what the increase was worth.</p>
-        {btn("Book a call to see the figures", mail("Table Tennis USA results — can we do a live call?"), "primary")}
+        {btn("Book a discovery call to see the figures", mail("Table Tennis USA results — can we do a live call?"), "primary")}
       </div>
     </div>
   </div>
