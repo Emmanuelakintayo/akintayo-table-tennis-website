@@ -243,8 +243,11 @@ table{ border-collapse:collapse; width:100%; }
 /* --------------------------------------------------------------- 7. Hero */
 .hero{
   position:relative; background:var(--midnight); color:#fff;
-  min-height:760px; height:clamp(760px,94vh,940px);
+  /* min-height, not height, so a short window grows the hero instead of
+     pushing the headline up behind the fixed header */
+  min-height:clamp(760px,94vh,940px);
   display:flex; align-items:flex-end; overflow:hidden;
+  padding-top:130px;
 }
 .hero__in{ position:relative; z-index:3; padding-bottom:clamp(2rem,5vh,4rem); width:100%; }
 .hero__h{ max-width:14ch; }
@@ -743,8 +746,9 @@ details.more li{ border-top:1px solid var(--line); padding:.75rem 0; font-size:.
   transform:translateY(100%); transition:transform .35s var(--ease);
 }
 .sticky.is-on{ transform:none; }
-.sticky .btn{ padding:13px 20px; }
+.sticky .btn{ padding:13px 18px; flex:none; white-space:nowrap; }
 @media (max-width:900px){ .sticky{ display:flex; } }
+@media (max-width:380px){ .sticky span{ font-size:.8rem; } .sticky .btn{ padding:13px 14px; } }
 
 @media (prefers-reduced-motion:reduce){
   .js [data-reveal],

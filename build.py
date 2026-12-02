@@ -223,7 +223,7 @@ def footer():
   </div>
 </footer>
 <div class="sticky" aria-hidden="false">
-  <span style="font-size:.9rem">Want more members or sales?</span>
+  <span style="font-size:.9rem">More members or sales?</span>
   {btn("Free demo", mail("Free demo request"), "light")}
 </div>"""
 
@@ -339,8 +339,8 @@ def build_home():
     <span class="mid" aria-hidden="true">{ARROW}</span>
   </a>
   <div class="wrap hero__in">
-    <h1 class="xl hero__h"><span class="ln"><span>WEBSITES</span></span><span class="ln"><span>THAT WIN</span></span><span class="ln"><span>YOU <em class="it">players.</em></span></span></h1>
-    <p class="hero__lead">I help clubs, academies and stores in table tennis and other sports turn website visitors into members, students and sales. Not just a nicer-looking site. More people through the door and more orders coming in.</p>
+    <h1 class="xl hero__h"><span class="ln"><span>MORE</span></span><span class="ln"><span>MEMBERS.</span></span><span class="ln"><span>MORE <em class="it">sales.</em></span></span></h1>
+    <p class="hero__lead">I turn the visitors your website already gets into members, students and orders. For sports clubs, academies, coaches, brands and stores.</p>
     <div class="hero__btns">
       {btn("See the results", "work.html", "light")}
       {btn("Get my free demo", mail("Free demo request"), "outline")}
@@ -370,7 +370,7 @@ def build_home():
 
 <section class="sect sect--tight">
   <div class="wrap">
-    {shead("( 02 ) &mdash; Top projects", '<h2 class="tl">TWO RESULTS YOU CAN<br><em class="it">check.</em></h2>', link=("All work (5)", "work.html"))}
+    {shead("( 02 ) &mdash; Top projects", '<h2 class="tl">TWO RESULTS YOU<br>CAN <em class="it">check.</em></h2>', link=("All work (5)", "work.html"))}
     <div class="pcards">
       <a class="pcard" href="fremont-table-tennis.html" data-reveal>
         <span class="pcard__img">{img("fremont-home-desktop.jpg","Fremont Table Tennis Academy homepage after the redesign",1365,1238)}</span>
@@ -517,7 +517,7 @@ def build_work():
 <section class="sect sect--tight">
   <div class="wrap">
     <p class="label" data-reveal>( Work ) &mdash; Five projects</p>
-    <h1 class="xl" data-reveal style="margin-top:1.4rem">RESULTS, NOT JUST<br><em class="it">work.</em></h1>
+    <h1 class="xl" data-reveal style="margin-top:1.4rem">RESULTS, NOT<br>JUST <em class="it">work.</em></h1>
     <div class="filters" style="margin-top:clamp(2.4rem,6vw,4rem)" role="group" aria-label="Filter projects by sport">
       <button type="button" data-filter="all" aria-pressed="true">All &mdash; 5</button>
       <button type="button" data-filter="table-tennis" aria-pressed="false">Table tennis &mdash; 3</button>
@@ -581,7 +581,7 @@ def build_sports():
     <h2>{name}</h2>
     <p>{para}</p>
     <ul>{lis}</ul>
-    {tlink(f"Start a {name.lower()} project", mail(f"{name} website project"))}
+    {tlink(f"Start a{'n' if name[0].lower() in 'aeiou' else ''} {name.lower()} project", mail(f"{name} website project"))}
   </div>
   {media}
 </section>"""
@@ -736,9 +736,7 @@ def build_about():
     <div class="split">
       <div data-reveal style="position:relative">
         <div style="overflow:hidden;aspect-ratio:5/7;background:var(--porcelain)">
-          <!-- scaled from the bottom-right so the photographer's watermark in the
-               top-left corner falls outside the frame -->
-          {img("akintayo-seated.jpg","Akingbehin Akintayo",1200,1800,style="width:100%;height:100%;object-fit:cover;object-position:100% 100%;transform:scale(1.14);transform-origin:100% 100%")}
+          {img("akintayo-seated.jpg","Akingbehin Akintayo",800,1120,style="width:100%;height:100%;object-fit:cover;object-position:center top")}
         </div>
         <div style="background:var(--pear);padding:14px 18px;display:inline-block;margin-top:-62px;position:relative;z-index:2">
           <p class="label" style="color:var(--royal)">Web designer &amp; developer</p>
