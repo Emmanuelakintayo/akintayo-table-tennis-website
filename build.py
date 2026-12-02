@@ -325,7 +325,6 @@ def build_home():
 
     body = f"""
 <section class="hero">
-  <div class="hero__panel">{img("akintayo-cutout.png","Akingbehin Akintayo",850,1194,eager=True)}</div>
   <div class="hero__strip" aria-hidden="true">
     <div class="mqv"><div class="mqv__t">AKINTAYO &copy; SPORTS WEB DESIGN &copy; AKINTAYO &copy; SPORTS WEB DESIGN &copy;</div></div>
   </div>
@@ -339,11 +338,13 @@ def build_home():
     <span class="mid" aria-hidden="true">{ARROW}</span>
   </a>
   <div class="wrap hero__in">
-    <h1 class="xl hero__h"><span class="ln"><span>MORE</span></span><span class="ln"><span>MEMBERS.</span></span><span class="ln"><span>MORE <em class="it">sales.</em></span></span></h1>
-    <p class="hero__lead">I turn the visitors your website already gets into members, students and orders. For sports clubs, academies, coaches, brands and stores.</p>
-    <div class="hero__btns">
-      {btn("See the results", "work.html", "light")}
-      {btn("Get my free demo", mail("Free demo request"), "outline")}
+    <div class="hero__mid">
+      <h1 class="xl hero__h"><span class="ln"><span>MORE MEMBERS.</span></span><span class="ln"><span>MORE <em class="it">sales.</em></span></span></h1>
+      <p class="hero__lead">I turn the visitors your website already gets into members, students and orders. For sports clubs, academies, coaches, brands and stores.</p>
+      <div class="hero__btns">
+        {btn("See the results", "work.html", "light")}
+        {btn("Get my free demo", mail("Free demo request"), "outline")}
+      </div>
     </div>
     <div class="hero__micro">
       <span>Osun State, Nigeria &middot; <span data-clock>03:16 AM GMT+1</span></span>

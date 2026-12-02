@@ -246,38 +246,38 @@ table{ border-collapse:collapse; width:100%; }
   /* min-height, not height, so a short window grows the hero instead of
      pushing the headline up behind the fixed header */
   min-height:clamp(760px,94vh,940px);
-  display:flex; align-items:flex-end; overflow:hidden;
+  display:flex; align-items:stretch; overflow:hidden;
   padding-top:130px;
+  /* the pear strip owns the right 72px, so centre inside what is left */
+  padding-right:72px;
 }
-.hero__in{ position:relative; z-index:3; padding-bottom:clamp(2rem,5vh,4rem); width:100%; }
-.hero__h{ max-width:14ch; }
+.hero__in{
+  position:relative; z-index:3; width:100%; text-align:center;
+  display:flex; flex-direction:column;
+  padding-bottom:clamp(2rem,5vh,4rem);
+}
+/* auto margins centre the headline group and leave the micro row at the foot */
+.hero__mid{ margin-block:auto; width:100%; }
+.hero__h{ font-size:clamp(2.7rem,8.2vw,6.875rem); max-width:none; }
 .hero__h .it{ color:var(--pear); }
-.hero__lead{ margin-top:clamp(1.2rem,2.6vw,2rem); max-width:46ch; color:var(--dawn); font-size:clamp(1rem,1.4vw,1.1875rem); }
-.hero__btns{ display:flex; flex-wrap:wrap; gap:14px; margin-top:clamp(1.4rem,3vw,2.4rem); }
+.hero__lead{
+  margin:clamp(1.3rem,2.6vw,2rem) auto 0; max-width:58ch;
+  color:var(--dawn); font-size:clamp(1rem,1.4vw,1.1875rem);
+}
+.hero__btns{ display:flex; flex-wrap:wrap; gap:14px; margin-top:clamp(1.6rem,3vw,2.6rem); justify-content:center; }
 .hero__micro{
-  display:flex; flex-wrap:wrap; gap:clamp(1rem,3vw,2.6rem);
-  margin-top:clamp(1.8rem,4vw,3rem);
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:clamp(1rem,3vw,2.6rem); margin-top:clamp(2rem,5vh,3.4rem);
   font-family:var(--mono); font-size:11px; letter-spacing:.05em;
   text-transform:uppercase; color:var(--sky);
-}
-.hero__panel{
-  position:absolute; top:0; right:72px; bottom:0; width:40%;
-  background:var(--royal); z-index:1;
-}
-/* Contain, not cover: the cut-out must sit inside the panel with air around
-   it, never bleed into the pear strip. */
-.hero__panel img{
-  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
-  height:88%; width:auto; max-width:92%;
-  object-fit:contain; object-position:bottom center;
 }
 .hero__strip{
   position:absolute; top:0; right:0; bottom:0; width:72px;
   background:var(--pear); color:var(--midnight); z-index:2; overflow:hidden;
 }
 .hero__badge{
-  position:absolute; z-index:4; right:calc(40% + 72px - 79px); bottom:clamp(90px,16vh,170px);
-  width:158px; height:158px; border-radius:50%; background:var(--pear); color:var(--midnight);
+  position:absolute; z-index:4; left:clamp(24px,5vw,96px); bottom:clamp(70px,11vh,130px);
+  width:142px; height:142px; border-radius:50%; background:var(--pear); color:var(--midnight);
   display:grid; place-items:center; text-decoration:none;
 }
 .hero__badge svg{ position:absolute; inset:0; width:100%; height:100%; }
@@ -288,7 +288,8 @@ table{ border-collapse:collapse; width:100%; }
   width:40px; height:40px; border-radius:50%;
   background:var(--midnight); color:var(--pear);
 }
-@media (max-width:1100px){ .hero__badge{ width:124px; height:124px; right:calc(40% + 72px - 62px); } }
+@media (max-width:1240px){ .hero__badge{ width:118px; height:118px; } }
+@media (max-width:1040px){ .hero__badge{ display:none; } }
 @media (max-width:900px){
   /* PDF page 9 stacks the hero headline, then the photo on the royal block,
      then the buttons. display:contents lifts the wrap's children up to be
@@ -296,22 +297,18 @@ table{ border-collapse:collapse; width:100%; }
      carries its own gutter, which the wrap used to provide. */
   .hero{
     height:auto; min-height:0; padding-top:110px; padding-bottom:0;
+    padding-right:0; text-align:center;
     display:flex; flex-direction:column; align-items:stretch;
   }
   .hero__strip,.hero__badge{ display:none; }
-  .hero__in{ display:contents; }
+  .hero__in,.hero__mid{ display:contents; }
   .hero__h,.hero__lead,.hero__btns,.hero__micro{
     width:100%; padding-inline:var(--gutter); margin-inline:0;
   }
   .hero__h{ order:1; }
   .hero__lead{ order:2; }
-  .hero__panel{
-    order:3; position:relative; right:0; width:100%;
-    height:min(56vh,420px); margin-block:clamp(1.4rem,4vw,2.2rem);
-  }
-  .hero__panel img{ height:100%; max-width:84%; }
-  .hero__btns{ order:4; }
-  .hero__micro{ order:5; padding-bottom:2.4rem; }
+  .hero__btns{ order:4; justify-content:center; }
+  .hero__micro{ order:5; padding-bottom:3rem; margin-top:clamp(1.8rem,5vw,2.6rem); }
 }
 
 /* ------------------------------------------------------------ 8. Marquee */
